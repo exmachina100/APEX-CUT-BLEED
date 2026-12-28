@@ -25,9 +25,13 @@ jobs:
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
-          $PSNativeCommandUseErrorActionPreference = $true
+          # Upstream handles native exit codes explicitly; Robocopy 1-7 are successful.
+          $PSNativeCommandUseErrorActionPreference = $false
           clang --version
+          if ($LASTEXITCODE -ne 0) { throw 'Clang unavailable' }
           .\scripts\windows-setup.ps1
+          if (-not (Test-Path 'target/win/env.ps1')) { throw 'Native staging incomplete' }
+          $global:LASTEXITCODE = 0
       - name: Verify deterministic reference film
         working-directory: bloodshot
         shell: pwsh

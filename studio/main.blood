@@ -142,6 +142,7 @@ fn draw(s: State, mut v: ui.View<Msg>) {
                     v.space()
                     v.button("undo", "Undo", .Undo)
                     v.button("redo", "Redo", .Redo)
+                    v.text("history", "UNDO ${s.history.past_count} / REDO ${s.history.future_count}", label)
                 }
                 v.row("video", ui.Box { gap: 5.0, align: .Center }) { mut v =>
                     v.col("track", ui.Box { w: .Fixed(105.0) }) { mut v => v.text("v", "V1 VIDEO", label) }

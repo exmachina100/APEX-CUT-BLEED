@@ -95,3 +95,61 @@ test "capacity and final clip are protected" {
     assert s.count == 1
     assert !edit(mut s, .Delete)
 }
+
+test "three edits undo and redo in order" {
+    let h = new_history()
+    assert transact(mut h, .TrimTail(10))
+    assert transact(mut h, .TrimHead(20))
+    assert transact(mut h, .Duplicate)
+    assert duration(h.current) == 2190
+    assert undo(mut h)
+    assert duration(h.current) == 1770
+    assert undo(mut h)
+    assert duration(h.current) == 1790
+    assert undo(mut h)
+    assert duration(h.current) == 1800
+    assert !undo(mut h)
+    assert redo(mut h)
+    assert redo(mut h)
+    assert redo(mut h)
+    assert duration(h.current) == 2190
+    assert !redo(mut h)
+}
+test "bounded history keeps newest eight edits" {
+    let h = new_history()
+    for i in 0..10u64 { assert transact(mut h, .TrimTail(1)) }
+    assert h.past_count == 8
+    for i in 0..8u64 { assert undo(mut h) }
+    assert duration(h.current) == 1798
+    assert !undo(mut h)
+    for i in 0..8u64 { assert redo(mut h) }
+    assert duration(h.current) == 1790
+}
+test "undo redo revisions never move backwards" {
+    let h = new_history()
+    assert transact(mut h, .TrimTail(1))
+    assert h.current.revision == 1
+    assert undo(mut h)
+    assert h.current.revision == 2
+    assert redo(mut h)
+    assert h.current.revision == 3
+}
+test "divergent history never recycles clip ids" {
+    let h = new_history()
+    assert transact(mut h, .Duplicate)
+    let first_id = h.current.clips[1].id
+    assert undo(mut h)
+    assert transact(mut h, .Duplicate)
+    assert h.current.clips[1].id > first_id
+    assert !redo(mut h)
+}
+test "selection keeps redo and invalid edits preserve history" {
+    let h = new_history()
+    assert transact(mut h, .Duplicate)
+    assert undo(mut h)
+    assert transact(mut h, .Select(1))
+    assert !transact(mut h, .Split(0))
+    assert h.future_count == 1
+    assert redo(mut h)
+    assert h.current.count == 5
+}

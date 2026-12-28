@@ -17,12 +17,13 @@ namespace apex_bleed
 @derive(Copy, Eq) enum Edit {
     Select(u64), Split(u64), Delete, TrimHead(u64), TrimTail(u64), MoveLeft, MoveRight, Duplicate
 }
+const HISTORY_LIMIT: u64 = 8
 @derive(Copy) struct History {
     current: Timeline
-    past: Timeline
-    future: Timeline
-    has_past: bool = false
-    has_future: bool = false
+    past: [Timeline; 8]
+    future: [Timeline; 8]
+    past_count: u64 = 0
+    future_count: u64 = 0
 }
 fn seed_timeline() -> Timeline {
     Timeline { clips: [
@@ -32,7 +33,8 @@ fn seed_timeline() -> Timeline {
     ] }
 }
 fn new_history() -> History {
-    History { current: seed_timeline(), past: seed_timeline(), future: seed_timeline() }
+    let slots = [seed_timeline(), seed_timeline(), seed_timeline(), seed_timeline(), seed_timeline(), seed_timeline(), seed_timeline(), seed_timeline()]
+    History { current: seed_timeline(), past: slots, future: slots }
 }
 fn duration(s: Timeline) -> u64 {
     let total: u64 = 0
@@ -114,29 +116,40 @@ fn edit(mut s: Timeline, c: Edit) -> bool {
     s.revision += 1
     true
 }
+fn remember(mut stack: [Timeline; 8], mut count: u64, snapshot: Timeline) {
+    if count == HISTORY_LIMIT {
+        for i in 1..HISTORY_LIMIT { stack[i - 1] = stack[i] }
+        count -= 1
+    }
+    stack[count] = snapshot
+    count += 1
+}
 fn transact(mut h: History, c: Edit) -> bool {
     let before = h.current
     if !edit(mut h.current, c) { return false }
     if h.current.revision != before.revision {
-        h.past = before
-        h.has_past = true
-        h.has_future = false
+        remember(mut h.past, mut h.past_count, before)
+        h.future_count = 0
     }
     true
 }
 fn undo(mut h: History) -> bool {
-    if !h.has_past { return false }
-    h.future = h.current
-    h.current = h.past
-    h.has_past = false
-    h.has_future = true
+    if h.past_count == 0 { return false }
+    let before = h.current
+    remember(mut h.future, mut h.future_count, before)
+    h.past_count -= 1
+    h.current = h.past[h.past_count]
+    h.current.revision = before.revision + 1
+    h.current.next_id = std.num.max(before.next_id, h.current.next_id)
     true
 }
 fn redo(mut h: History) -> bool {
-    if !h.has_future { return false }
-    h.past = h.current
-    h.current = h.future
-    h.has_past = true
-    h.has_future = false
+    if h.future_count == 0 { return false }
+    let before = h.current
+    remember(mut h.past, mut h.past_count, before)
+    h.future_count -= 1
+    h.current = h.future[h.future_count]
+    h.current.revision = before.revision + 1
+    h.current.next_id = std.num.max(before.next_id, h.current.next_id)
     true
 }
