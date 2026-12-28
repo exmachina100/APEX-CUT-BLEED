@@ -1,0 +1,45 @@
+name: Bloodshot Windows proof
+on:
+  push:
+    paths:
+      - '.github/workflows/bloodshot-proof.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  upstream-proof:
+    runs-on: windows-2025
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: anomalyco/bloodshot
+          ref: c069a6e1f83fccc6dd977fb33c9e1021c00d46cf
+          path: bloodshot
+          persist-credentials: false
+      - uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+      - name: Stage pinned upstream native dependencies
+        working-directory: bloodshot
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          clang --version
+          .\scripts\windows-setup.ps1
+      - name: Verify deterministic reference film
+        working-directory: bloodshot
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          & .\scripts\bloodshot.cmd verify copper_relay 2>&1 | Tee-Object -FilePath "$env:RUNNER_TEMP\bloodshot-verify.txt"
+          if ($LASTEXITCODE -ne 0) { throw 'Bloodshot verification failed' }
+          if (-not (Select-String -Path "$env:RUNNER_TEMP\bloodshot-verify.txt" -Pattern '\bCLEAN\b')) { throw 'No CLEAN verification result' }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bloodshot-proof-log
+          path: ${{ runner.temp }}/bloodshot-verify.txt
+          if-no-files-found: warn
