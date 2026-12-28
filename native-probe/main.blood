@@ -1,0 +1,72 @@
+namespace native_probe
+
+@derive(Copy, Eq) enum Msg { Next, Previous, Reset }
+@derive(Copy) struct State { frame: u64 = 0 }
+
+const LAST_FRAME: u64 = 119
+
+fn seek(frame: u64) -> u64 {
+    if frame > LAST_FRAME { LAST_FRAME } else { frame }
+}
+
+fn draw(s: State, mut v: ui.View<Msg>) {
+    let t = ui.Theme.dark()
+    let root = v.style(ui.Style { bg: .Some(t.bg), pad: ui.Insets.all(24.0) })
+    let title = v.style(ui.Style { font: ui.Font.sized(20.0, ui.FACE_SEMIBOLD) })
+    let panel = v.style(ui.Style { bg: .Some(t.surface), border_w: 1.0, border: .Some(t.border), pad: ui.Insets.all(12.0) })
+    v.col("root", ui.Box { h: .Fill, gap: 12.0, style: root }) { mut v =>
+        v.text("title", "Native UI validation", title)
+        v.col("preview", ui.Box { h: .Fill, style: panel }) { mut v =>
+            v.label("Frame ${s.frame} of ${LAST_FRAME}")
+            v.label("State probe only. No media decoding.")
+        }
+        v.row("controls", ui.Box { gap: 8.0 }) { mut v =>
+            v.button("previous", "Previous", .Previous)
+            v.button("next", "Next", .Next)
+            v.button("reset", "Reset", .Reset)
+        }
+    }
+}
+
+fn on(mut s: State, move msg: Msg, move cmds: ui.Cmds<Msg>) -> ui.Cmds<Msg> {
+    match msg {
+        .Next => { if s.frame < LAST_FRAME { s.frame = seek(s.frame + 1) } }
+        .Previous => { if s.frame > 0 { s.frame -= 1 } }
+        .Reset => s.frame = 0
+    }
+    move cmds
+}
+
+test "seek clamps to the final valid frame" {
+    assert seek(0) == 0
+    assert seek(119) == 119
+    assert seek(120) == 119
+    assert seek(std.u64.MAX) == 119
+}
+
+test "native control activation changes frame" {
+    let s = State {}
+    let w = ui.Scene.open<Msg>(64, 640.0, 360.0)
+    let sh = ui.FakeShell {}
+    let _ = w.step_with(s, mut sh, ui.OutlineText {}, draw)
+    let controls = ui.key("root").child("controls")
+    w.input_with(mut s, .Activate { id: controls.child("previous") }, draw, on)
+    assert s.frame == 0
+    w.input_with(mut s, .Activate { id: controls.child("next") }, draw, on)
+    assert s.frame == 1
+    w.input_with(mut s, .Activate { id: controls.child("reset") }, draw, on)
+    assert s.frame == 0
+}
+
+test "frame navigation cannot exceed the end" {
+    let s = State { frame: LAST_FRAME }
+    let w = ui.Scene.open<Msg>(64, 640.0, 360.0)
+    let sh = ui.FakeShell {}
+    let _ = w.step_with(s, mut sh, ui.OutlineText {}, draw)
+    w.input_with(mut s, .Activate { id: ui.key("root").child("controls").child("next") }, draw, on)
+    assert s.frame == LAST_FRAME
+}
+
+pub fn main() -> u8 {
+    provide { ui.WindowHost } { ui.run("Native UI validation", 640.0, 360.0, State {}, draw, on) }
+}

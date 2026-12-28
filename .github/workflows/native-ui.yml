@@ -1,0 +1,54 @@
+name: Native UI validation
+on:
+  push:
+    paths:
+      - 'native-probe/**'
+      - '.github/workflows/native-ui.yml'
+  pull_request:
+    paths:
+      - 'native-probe/**'
+      - '.github/workflows/native-ui.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows-native:
+    runs-on: windows-2025
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+      - name: Install pinned compiler
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $installer = Join-Path $env:RUNNER_TEMP 'blood-install.ps1'
+          $root = Join-Path $env:RUNNER_TEMP 'blood'
+          Invoke-WebRequest -Uri 'https://raw.githubusercontent.com/anomalyco/blood/v0.0.23/tools/install/install.ps1' -OutFile $installer
+          & $installer -Version '0.0.23' -Repo 'anomalyco/blood' -ExpectedSha256 '5db3eb5c56217271f373b0000e5e6f8943a2eb22bf043af9d9da8aa95a2869dc' -InstallRoot $root -NoPathUpdate
+          if (-not (Test-Path (Join-Path $root 'bin/blood.exe'))) { throw 'Blood installation failed' }
+          (Join-Path $root 'bin') >> $env:GITHUB_PATH
+      - name: Fetch pinned package and validate UI
+        working-directory: native-probe
+        shell: pwsh
+        env:
+          BLOOD_TOOLCHAIN: local
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          blood --version
+          blood pkg lock
+          blood test
+          blood check
+          blood lint
+          New-Item -ItemType Directory -Force target | Out-Null
+          blood build native_probe.main -o target/native-probe.exe
+      - uses: actions/upload-artifact@v4
+        with:
+          name: native-ui-windows
+          path: |
+            native-probe/target/native-probe.exe
+            native-probe/package.lock
+          if-no-files-found: error
