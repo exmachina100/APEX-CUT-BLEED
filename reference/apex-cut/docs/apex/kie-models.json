@@ -1,0 +1,1497 @@
+{
+ "source": "Witness Craft src/lib/pricing.ts at reference/witness-craft (Kie models), plus 3 newer models from kie.ai/pricing on 2026-12-21",
+ "unit": "1 Kie credit is about $0.005; no markup, because the user brings the key",
+ "models": [
+  {
+   "n": "Muse Video 2",
+   "k": "Video",
+   "id": "muse/video-2-0",
+   "per": 6,
+   "unit": "s",
+   "cost": "6 CR / s",
+   "tag": "Best",
+   "best": true,
+   "sp": [
+    [
+     "Length",
+     "4–30 s"
+    ],
+    [
+     "Size",
+     "720p"
+    ],
+    [
+     "Shapes",
+     "6, or auto"
+    ],
+    [
+     "References",
+     "20 images, 5 videos, 5 sounds"
+    ],
+    [
+     "Sound",
+     "Yes"
+    ],
+    [
+     "Last frame",
+     "No"
+    ],
+    [
+     "Seed",
+     "No"
+    ]
+   ],
+   "lo": 4,
+   "hi": 30,
+   "de": 10,
+   "use": [
+    "Put me in it",
+    "Restyle",
+    "Extend",
+    "New camera",
+    "Remove",
+    "Sound"
+   ]
+  },
+  {
+   "n": "Kling 4.5 Preview",
+   "k": "Video",
+   "id": "kling-4.5-preview",
+   "per": 35.4,
+   "unit": "s",
+   "cost": "from 8.8 CR / s",
+   "tag": "Best",
+   "best": true,
+   "sp": [
+    [
+     "Length",
+     "3–45 s"
+    ],
+    [
+     "Size",
+     "480p, 1080p"
+    ],
+    [
+     "480p",
+     "8.8 CR / s"
+    ],
+    [
+     "1080p",
+     "35.4 CR / s"
+    ],
+    [
+     "Last frame",
+     "Yes"
+    ],
+    [
+     "Seed",
+     "No"
+    ]
+   ],
+   "lo": 3,
+   "hi": 45,
+   "de": 5,
+   "use": [
+    "Fill gap",
+    "Photo to motion",
+    "1080p video"
+   ]
+  },
+  {
+   "n": "GPT Image 2.6",
+   "k": "Image",
+   "id": "gpt-image-2-6/sunburst",
+   "per": 0,
+   "unit": "image",
+   "cost": "By tokens",
+   "tag": "Best",
+   "best": true,
+   "sp": [
+    [
+     "Size",
+     "1K, 2K, 4K"
+    ],
+    [
+     "References",
+     "16 images"
+    ],
+    [
+     "Mask",
+     "Yes"
+    ],
+    [
+     "Clear background",
+     "Yes"
+    ],
+    [
+     "Cost",
+     "from 36 CR / 1M tokens"
+    ]
+   ],
+   "lo": 1,
+   "hi": 8,
+   "de": 4,
+   "use": [
+    "Covers",
+    "Style frames"
+   ]
+  },
+  {
+   "n": "Nano Banana 3",
+   "k": "Image",
+   "id": "nano-banana-3",
+   "per": 4.0,
+   "unit": "image",
+   "sp": [
+    [
+     "Size",
+     "1K, 2K, 4K, 8K"
+    ],
+    [
+     "1K",
+     "4 CR"
+    ],
+    [
+     "2K",
+     "6 CR"
+    ],
+    [
+     "4K",
+     "9 CR"
+    ],
+    [
+     "8K",
+     "18 CR"
+    ],
+    [
+     "From an image",
+     "Yes"
+    ],
+    [
+     "Shapes",
+     "15"
+    ],
+    [
+     "References",
+     "14 images"
+    ],
+    [
+     "Mask",
+     "Yes"
+    ]
+   ],
+   "cost": "from 4 CR / image",
+   "tag": "Best",
+   "best": true,
+   "lo": 1,
+   "hi": 8,
+   "de": 4,
+   "use": [
+    "Image edit",
+    "Same character",
+    "Remove"
+   ]
+  },
+  {
+   "n": "PixVerse V6",
+   "k": "Video",
+   "id": "pixverse-v6",
+   "per": 7.2,
+   "unit": "s",
+   "sp": [
+    [
+     "Length",
+     "3 / 5 / 8 / 10 / 15 s"
+    ],
+    [
+     "Size",
+     "720p, 1080p"
+    ],
+    [
+     "720p",
+     "7.2 CR / s"
+    ],
+    [
+     "1080p",
+     "14.4 CR / s"
+    ],
+    [
+     "With sound",
+     "+2.4 CR / s"
+    ],
+    [
+     "Starts from an image",
+     "Yes"
+    ],
+    [
+     "Last frame",
+     "No"
+    ],
+    [
+     "Seed",
+     "Yes"
+    ]
+   ],
+   "cost": "from 7.2 CR / s",
+   "tag": "Pro",
+   "best": false,
+   "lo": 3,
+   "hi": 15,
+   "de": 5,
+   "use": [
+    "Photo to motion",
+    "Text to video"
+   ]
+  },
+  {
+   "n": "Wan 2.5",
+   "k": "Video",
+   "id": "wan-2.5",
+   "per": 12.0,
+   "unit": "s",
+   "sp": [
+    [
+     "Length",
+     "5 / 10 s"
+    ],
+    [
+     "Size",
+     "720p, 1080p"
+    ],
+    [
+     "720p",
+     "12 CR / s"
+    ],
+    [
+     "1080p",
+     "20 CR / s"
+    ],
+    [
+     "Starts from an image",
+     "Yes"
+    ],
+    [
+     "Last frame",
+     "No"
+    ],
+    [
+     "Seed",
+     "Yes"
+    ]
+   ],
+   "cost": "from 12 CR / s",
+   "tag": "Pro",
+   "best": false,
+   "lo": 5,
+   "hi": 10,
+   "de": 5,
+   "use": [
+    "Photo to motion",
+    "Text to video"
+   ]
+  },
+  {
+   "n": "Kling 3.0",
+   "k": "Video",
+   "id": "kling-3.0",
+   "per": 15.1,
+   "unit": "s",
+   "sp": [
+    [
+     "Length",
+     "3 / 5 / 8 / 10 / 15 s"
+    ],
+    [
+     "Size",
+     "720p, 1080p"
+    ],
+    [
+     "720p",
+     "15.1 CR / s"
+    ],
+    [
+     "1080p",
+     "20.2 CR / s"
+    ],
+    [
+     "With sound",
+     "+7.6 CR / s"
+    ],
+    [
+     "Starts from an image",
+     "Yes"
+    ],
+    [
+     "Last frame",
+     "No"
+    ],
+    [
+     "Seed",
+     "No"
+    ]
+   ],
+   "cost": "from 15.1 CR / s",
+   "tag": "Max",
+   "best": false,
+   "lo": 3,
+   "hi": 15,
+   "de": 5,
+   "use": [
+    "Photo to motion",
+    "Text to video"
+   ]
+  },
+  {
+   "n": "Wan 3.0",
+   "k": "Video",
+   "id": "wan-3.0",
+   "per": 16.0,
+   "unit": "s",
+   "sp": [
+    [
+     "Length",
+     "5 / 10 / 15 / 20 s"
+    ],
+    [
+     "Size",
+     "720p, 1080p"
+    ],
+    [
+     "720p",
+     "16 CR / s"
+    ],
+    [
+     "1080p",
+     "32 CR / s"
+    ],
+    [
+     "Starts from an image",
+     "Yes"
+    ],
+    [
+     "Last frame",
+     "Yes"
+    ],
+    [
+     "Seed",
+     "Yes"
+    ]
+   ],
+   "cost": "from 16 CR / s",
+   "tag": "Pro",
+   "best": false,
+   "lo": 5,
+   "hi": 20,
+   "de": 5,
+   "use": [
+    "Photo to motion",
+    "Text to video"
+   ]
+  },
+  {
+   "n": "Seedance 2 Fast",
+   "k": "Video",
+   "id": "seedance-2-fast",
+   "per": 24.8,
+   "unit": "s",
+   "sp": [
+    [
+     "Length",
+     "4 / 5 / 8 / 10 / 15 s"
+    ],
+    [
+     "Size",
+     "720p"
+    ],
+    [
+     "720p",
+     "24.8 CR / s"
+    ],
+    [
+     "Starts from an image",
+     "Yes"
+    ],
+    [
+     "Last frame",
+     "Yes"
+    ],
+    [
+     "Seed",
+     "No"
+    ]
+   ],
+   "cost": "24.8 CR / s",
+   "tag": "Pro",
+   "best": false,
+   "lo": 4,
+   "hi": 15,
+   "de": 5,
+   "use": [
+    "Photo to motion",
+    "Text to video"
+   ]
+  },
+  {
+   "n": "LTX 2.5 Fast",
+   "k": "Video",
+   "id": "ltx-2.5-fast",
+   "per": 10.8,
+   "unit": "s",
+   "sp": [
+    [
+     "Length",
+     "6 / 8 / 10 / 12 / 14 / 16 / 18 / 20 s"
+    ],
+    [
+     "Size",
+     "720p, 1080p"
+    ],
+    [
+     "720p",
+     "10.8 CR / s"
+    ],
+    [
+     "1080p",
+     "15.6 CR / s"
+    ],
+    [
+     "Starts from an image",
+     "Yes"
+    ],
+    [
+     "Last frame",
+     "No"
+    ],
+    [
+     "Seed",
+     "Yes"
+    ]
+   ],
+   "cost": "from 10.8 CR / s",
+   "tag": "Fast",
+   "best": false,
+   "lo": 6,
+   "hi": 20,
+   "de": 6,
+   "use": [
+    "Photo to motion",
+    "Text to video"
+   ]
+  },
+  {
+   "n": "LTX 2.5 Pro",
+   "k": "Video",
+   "id": "ltx-2.5-pro",
+   "per": 14.4,
+   "unit": "s",
+   "sp": [
+    [
+     "Length",
+     "6 / 8 / 10 s"
+    ],
+    [
+     "Size",
+     "720p, 1080p"
+    ],
+    [
+     "720p",
+     "14.4 CR / s"
+    ],
+    [
+     "1080p",
+     "20.4 CR / s"
+    ],
+    [
+     "Starts from an image",
+     "Yes"
+    ],
+    [
+     "Last frame",
+     "No"
+    ],
+    [
+     "Seed",
+     "Yes"
+    ]
+   ],
+   "cost": "from 14.4 CR / s",
+   "tag": "Pro",
+   "best": false,
+   "lo": 6,
+   "hi": 10,
+   "de": 6,
+   "use": [
+    "Photo to motion",
+    "Text to video"
+   ]
+  },
+  {
+   "n": "Hailuo 2.3 Pro",
+   "k": "Video",
+   "id": "hailuo-2.3-pro",
+   "per": 7.5,
+   "unit": "s",
+   "sp": [
+    [
+     "Length",
+     "6 / 10 s"
+    ],
+    [
+     "Size",
+     "720p, 1080p"
+    ],
+    [
+     "6 s, 720p",
+     "45 CR a clip"
+    ],
+    [
+     "10 s, 720p",
+     "90 CR a clip"
+    ],
+    [
+     "6 s, 1080p",
+     "80 CR a clip"
+    ],
+    [
+     "Starts from an image",
+     "Must"
+    ],
+    [
+     "Last frame",
+     "No"
+    ],
+    [
+     "Seed",
+     "No"
+    ]
+   ],
+   "cost": "from 45 CR a clip",
+   "tag": "Pro",
+   "best": false,
+   "lo": 6,
+   "hi": 10,
+   "de": 6,
+   "use": [
+    "Photo to motion",
+    "Text to video"
+   ]
+  },
+  {
+   "n": "Z-Image",
+   "k": "Image",
+   "id": "z-image",
+   "per": 0.8,
+   "unit": "image",
+   "sp": [
+    [
+     "Size",
+     "1K"
+    ],
+    [
+     "1K",
+     "0.8 CR"
+    ],
+    [
+     "From an image",
+     "No"
+    ],
+    [
+     "Shapes",
+     "6"
+    ]
+   ],
+   "cost": "0.8 CR / image",
+   "tag": "Fast",
+   "best": false,
+   "lo": 1,
+   "hi": 8,
+   "de": 4,
+   "use": [
+    "Covers",
+    "Style frames"
+   ]
+  },
+  {
+   "n": "Grok Imagine 2",
+   "k": "Image",
+   "id": "grok-imagine-2",
+   "per": 4.0,
+   "unit": "image",
+   "sp": [
+    [
+     "Size",
+     "1K"
+    ],
+    [
+     "1K",
+     "4 CR"
+    ],
+    [
+     "From an image",
+     "No"
+    ],
+    [
+     "Shapes",
+     "6"
+    ]
+   ],
+   "cost": "4 CR / image",
+   "tag": "Fast",
+   "best": false,
+   "lo": 1,
+   "hi": 8,
+   "de": 4,
+   "use": [
+    "Covers",
+    "Style frames"
+   ]
+  },
+  {
+   "n": "Qwen 3",
+   "k": "Image",
+   "id": "qwen3",
+   "per": 4.8,
+   "unit": "image",
+   "sp": [
+    [
+     "Size",
+     "1K"
+    ],
+    [
+     "1K",
+     "4.8 CR"
+    ],
+    [
+     "From an image",
+     "Yes"
+    ],
+    [
+     "Shapes",
+     "6"
+    ]
+   ],
+   "cost": "4.8 CR / image",
+   "tag": "Fast",
+   "best": false,
+   "lo": 1,
+   "hi": 8,
+   "de": 4,
+   "use": [
+    "Covers",
+    "Style frames"
+   ]
+  },
+  {
+   "n": "Wan 2.7 Image",
+   "k": "Image",
+   "id": "wan-2.7-image",
+   "per": 4.8,
+   "unit": "image",
+   "sp": [
+    [
+     "Size",
+     "1K"
+    ],
+    [
+     "1K",
+     "4.8 CR"
+    ],
+    [
+     "From an image",
+     "Yes"
+    ],
+    [
+     "Shapes",
+     "6"
+    ]
+   ],
+   "cost": "4.8 CR / image",
+   "tag": "Fast",
+   "best": false,
+   "lo": 1,
+   "hi": 8,
+   "de": 4,
+   "use": [
+    "Covers",
+    "Style frames"
+   ]
+  },
+  {
+   "n": "Seedream 5 Lite",
+   "k": "Image",
+   "id": "seedream-5-lite",
+   "per": 5.5,
+   "unit": "image",
+   "sp": [
+    [
+     "Size",
+     "1K"
+    ],
+    [
+     "1K",
+     "5.5 CR"
+    ],
+    [
+     "From an image",
+     "Yes"
+    ],
+    [
+     "Shapes",
+     "6"
+    ]
+   ],
+   "cost": "5.5 CR / image",
+   "tag": "Pro",
+   "best": false,
+   "lo": 1,
+   "hi": 8,
+   "de": 4,
+   "use": [
+    "Covers",
+    "Style frames"
+   ]
+  },
+  {
+   "n": "Seedream 4.5",
+   "k": "Image",
+   "id": "seedream-4.5",
+   "per": 6.5,
+   "unit": "image",
+   "sp": [
+    [
+     "Size",
+     "1K"
+    ],
+    [
+     "1K",
+     "6.5 CR"
+    ],
+    [
+     "From an image",
+     "Yes"
+    ],
+    [
+     "Shapes",
+     "6"
+    ]
+   ],
+   "cost": "6.5 CR / image",
+   "tag": "Pro",
+   "best": false,
+   "lo": 1,
+   "hi": 8,
+   "de": 4,
+   "use": [
+    "Covers",
+    "Style frames"
+   ]
+  },
+  {
+   "n": "Qwen 3 Pro",
+   "k": "Image",
+   "id": "qwen3-pro",
+   "per": 6.4,
+   "unit": "image",
+   "sp": [
+    [
+     "Size",
+     "1K"
+    ],
+    [
+     "1K",
+     "6.4 CR"
+    ],
+    [
+     "From an image",
+     "Yes"
+    ],
+    [
+     "Shapes",
+     "6"
+    ]
+   ],
+   "cost": "6.4 CR / image",
+   "tag": "Pro",
+   "best": false,
+   "lo": 1,
+   "hi": 8,
+   "de": 4,
+   "use": [
+    "Covers",
+    "Style frames"
+   ]
+  },
+  {
+   "n": "Ideogram V3",
+   "k": "Image",
+   "id": "ideogram-v3",
+   "per": 7.0,
+   "unit": "image",
+   "sp": [
+    [
+     "Size",
+     "1K"
+    ],
+    [
+     "1K",
+     "7 CR"
+    ],
+    [
+     "From an image",
+     "No"
+    ],
+    [
+     "Shapes",
+     "6"
+    ]
+   ],
+   "cost": "7 CR / image",
+   "tag": "Pro",
+   "best": false,
+   "lo": 1,
+   "hi": 8,
+   "de": 4,
+   "use": [
+    "Covers",
+    "Style frames"
+   ]
+  },
+  {
+   "n": "FLUX.2 Pro",
+   "k": "Image",
+   "id": "flux-2-pro",
+   "per": 5.0,
+   "unit": "image",
+   "sp": [
+    [
+     "Size",
+     "1K, 2K"
+    ],
+    [
+     "1K",
+     "5 CR"
+    ],
+    [
+     "2K",
+     "7 CR"
+    ],
+    [
+     "From an image",
+     "Yes"
+    ],
+    [
+     "Shapes",
+     "6"
+    ]
+   ],
+   "cost": "from 5 CR / image",
+   "tag": "Pro",
+   "best": false,
+   "lo": 1,
+   "hi": 8,
+   "de": 4,
+   "use": [
+    "Covers",
+    "Style frames"
+   ]
+  },
+  {
+   "n": "Nano Banana Pro",
+   "k": "Image",
+   "id": "kie-nano-banana-pro",
+   "per": 18.0,
+   "unit": "image",
+   "sp": [
+    [
+     "Size",
+     "1K, 2K, 4K"
+    ],
+    [
+     "1K",
+     "18 CR"
+    ],
+    [
+     "2K",
+     "18 CR"
+    ],
+    [
+     "4K",
+     "24 CR"
+    ],
+    [
+     "From an image",
+     "Yes"
+    ],
+    [
+     "Shapes",
+     "6"
+    ]
+   ],
+   "cost": "from 18 CR / image",
+   "tag": "Max",
+   "best": false,
+   "lo": 1,
+   "hi": 8,
+   "de": 4,
+   "use": [
+    "Covers",
+    "Style frames"
+   ]
+  },
+  {
+   "n": "Wan 2.7 Image Pro",
+   "k": "Image",
+   "id": "wan-2.7-image-pro",
+   "per": 12.0,
+   "unit": "image",
+   "sp": [
+    [
+     "Size",
+     "1K"
+    ],
+    [
+     "1K",
+     "12 CR"
+    ],
+    [
+     "From an image",
+     "Yes"
+    ],
+    [
+     "Shapes",
+     "6"
+    ]
+   ],
+   "cost": "12 CR / image",
+   "tag": "Pro",
+   "best": false,
+   "lo": 1,
+   "hi": 8,
+   "de": 4,
+   "use": [
+    "Covers",
+    "Style frames"
+   ]
+  },
+  {
+   "n": "FLUX.2 Flex",
+   "k": "Image",
+   "id": "flux-2-flex",
+   "per": 14.0,
+   "unit": "image",
+   "sp": [
+    [
+     "Size",
+     "1K"
+    ],
+    [
+     "1K",
+     "14 CR"
+    ],
+    [
+     "From an image",
+     "Yes"
+    ],
+    [
+     "Shapes",
+     "6"
+    ]
+   ],
+   "cost": "14 CR / image",
+   "tag": "Pro",
+   "best": false,
+   "lo": 1,
+   "hi": 8,
+   "de": 4,
+   "use": [
+    "Covers",
+    "Style frames"
+   ]
+  },
+  {
+   "n": "Seedream 5 Pro",
+   "k": "Image",
+   "id": "seedream-pro",
+   "per": 14.0,
+   "unit": "image",
+   "sp": [
+    [
+     "Size",
+     "1K"
+    ],
+    [
+     "1K",
+     "14 CR"
+    ],
+    [
+     "From an image",
+     "Yes"
+    ],
+    [
+     "Shapes",
+     "6"
+    ]
+   ],
+   "cost": "14 CR / image",
+   "tag": "Max",
+   "best": false,
+   "lo": 1,
+   "hi": 8,
+   "de": 4,
+   "use": [
+    "Covers",
+    "Style frames"
+   ]
+  },
+  {
+   "n": "Nano Banana 3 Upscale",
+   "k": "Edit",
+   "id": "nano-banana-3-upscale",
+   "per": 6.0,
+   "unit": "image",
+   "sp": [
+    [
+     "Size",
+     "2K, 4K, 8K"
+    ],
+    [
+     "2K",
+     "6 CR"
+    ],
+    [
+     "4K",
+     "9 CR"
+    ],
+    [
+     "8K",
+     "18 CR"
+    ],
+    [
+     "From an image",
+     "Must"
+    ],
+    [
+     "Shapes",
+     "15"
+    ]
+   ],
+   "cost": "from 6 CR / image",
+   "tag": "",
+   "best": false,
+   "lo": 1,
+   "hi": 8,
+   "de": 1,
+   "use": [
+    "Fix an image"
+   ]
+  },
+  {
+   "n": "Nano Banana 3 Layers",
+   "k": "Edit",
+   "id": "nano-banana-3-layers",
+   "per": 4.0,
+   "unit": "image",
+   "sp": [
+    [
+     "Size",
+     "1K, 2K, 4K, 8K"
+    ],
+    [
+     "1K",
+     "4 CR"
+    ],
+    [
+     "2K",
+     "6 CR"
+    ],
+    [
+     "4K",
+     "9 CR"
+    ],
+    [
+     "8K",
+     "18 CR"
+    ],
+    [
+     "From an image",
+     "Must"
+    ],
+    [
+     "Shapes",
+     "15"
+    ]
+   ],
+   "cost": "from 4 CR / image",
+   "tag": "",
+   "best": false,
+   "lo": 1,
+   "hi": 8,
+   "de": 1,
+   "use": [
+    "Fix an image"
+   ]
+  },
+  {
+   "n": "Nano Banana 3 Segment",
+   "k": "Edit",
+   "id": "nano-banana-3-segment",
+   "per": 4.0,
+   "unit": "image",
+   "sp": [
+    [
+     "Size",
+     "1K, 2K, 4K, 8K"
+    ],
+    [
+     "1K",
+     "4 CR"
+    ],
+    [
+     "2K",
+     "6 CR"
+    ],
+    [
+     "4K",
+     "9 CR"
+    ],
+    [
+     "8K",
+     "18 CR"
+    ],
+    [
+     "From an image",
+     "Must"
+    ],
+    [
+     "Shapes",
+     "15"
+    ]
+   ],
+   "cost": "from 4 CR / image",
+   "tag": "",
+   "best": false,
+   "lo": 1,
+   "hi": 8,
+   "de": 1,
+   "use": [
+    "Fix an image"
+   ]
+  },
+  {
+   "n": "Recraft Remove Background",
+   "k": "Edit",
+   "id": "recraft-remove-bg",
+   "per": 1.0,
+   "unit": "image",
+   "sp": [
+    [
+     "Size",
+     "1K"
+    ],
+    [
+     "1K",
+     "1 CR"
+    ],
+    [
+     "From an image",
+     "Must"
+    ],
+    [
+     "Shapes",
+     "6"
+    ]
+   ],
+   "cost": "1 CR / image",
+   "tag": "",
+   "best": false,
+   "lo": 1,
+   "hi": 8,
+   "de": 1,
+   "use": [
+    "Fix an image"
+   ]
+  },
+  {
+   "n": "Ideogram V3 Edit",
+   "k": "Edit",
+   "id": "ideogram-v3-edit",
+   "per": 7.0,
+   "unit": "image",
+   "sp": [
+    [
+     "Size",
+     "1K"
+    ],
+    [
+     "1K",
+     "7 CR"
+    ],
+    [
+     "From an image",
+     "Must"
+    ],
+    [
+     "Shapes",
+     "6"
+    ]
+   ],
+   "cost": "7 CR / image",
+   "tag": "",
+   "best": false,
+   "lo": 1,
+   "hi": 8,
+   "de": 1,
+   "use": [
+    "Fix an image"
+   ]
+  },
+  {
+   "n": "Qwen Image Edit",
+   "k": "Edit",
+   "id": "qwen-image-edit",
+   "per": 6.0,
+   "unit": "image",
+   "sp": [
+    [
+     "Size",
+     "1K"
+    ],
+    [
+     "1K",
+     "6 CR"
+    ],
+    [
+     "From an image",
+     "Must"
+    ],
+    [
+     "Shapes",
+     "6"
+    ]
+   ],
+   "cost": "6 CR / image",
+   "tag": "",
+   "best": false,
+   "lo": 1,
+   "hi": 8,
+   "de": 1,
+   "use": [
+    "Fix an image"
+   ]
+  },
+  {
+   "n": "FLUX Kontext Pro",
+   "k": "Edit",
+   "id": "flux-kontext-pro",
+   "per": 5.0,
+   "unit": "image",
+   "sp": [
+    [
+     "Size",
+     "1K"
+    ],
+    [
+     "1K",
+     "5 CR"
+    ],
+    [
+     "From an image",
+     "Must"
+    ],
+    [
+     "Shapes",
+     "6"
+    ]
+   ],
+   "cost": "5 CR / image",
+   "tag": "",
+   "best": false,
+   "lo": 1,
+   "hi": 8,
+   "de": 1,
+   "use": [
+    "Fix an image"
+   ]
+  },
+  {
+   "n": "FLUX Kontext Max",
+   "k": "Edit",
+   "id": "flux-kontext-max",
+   "per": 10.0,
+   "unit": "image",
+   "sp": [
+    [
+     "Size",
+     "1K"
+    ],
+    [
+     "1K",
+     "10 CR"
+    ],
+    [
+     "From an image",
+     "Must"
+    ],
+    [
+     "Shapes",
+     "6"
+    ]
+   ],
+   "cost": "10 CR / image",
+   "tag": "",
+   "best": false,
+   "lo": 1,
+   "hi": 8,
+   "de": 1,
+   "use": [
+    "Fix an image"
+   ]
+  },
+  {
+   "n": "Topaz Upscale 2×",
+   "k": "Edit",
+   "id": "topaz-upscale",
+   "per": 10.0,
+   "unit": "image",
+   "sp": [
+    [
+     "Size",
+     "1K"
+    ],
+    [
+     "1K",
+     "10 CR"
+    ],
+    [
+     "From an image",
+     "Must"
+    ],
+    [
+     "Shapes",
+     "6"
+    ]
+   ],
+   "cost": "10 CR / image",
+   "tag": "",
+   "best": false,
+   "lo": 1,
+   "hi": 8,
+   "de": 1,
+   "use": [
+    "Fix an image"
+   ]
+  },
+  {
+   "n": "Topaz Video Upscale",
+   "k": "Edit",
+   "id": "topaz/video-upscale",
+   "per": 8.0,
+   "unit": "s",
+   "sp": [
+    [
+     "Size",
+     "1x, 2x, 4x"
+    ],
+    [
+     "1x and 2x",
+     "8 CR / s"
+    ],
+    [
+     "4x",
+     "14 CR / s"
+    ],
+    [
+     "From a video",
+     "Must"
+    ]
+   ],
+   "cost": "from 8 CR / s",
+   "tag": "",
+   "best": true,
+   "lo": 1,
+   "hi": 45,
+   "de": 6,
+   "use": [
+    "Upscale a clip"
+   ]
+  },
+  {
+   "n": "Suno V6 Music",
+   "k": "Music",
+   "id": "suno-v6",
+   "per": 12.0,
+   "unit": "run",
+   "sp": [
+    [
+     "Makes",
+     "2 songs a run"
+    ],
+    [
+     "Cost",
+     "12 CR / run"
+    ]
+   ],
+   "cost": "12 CR / run",
+   "tag": "",
+   "best": false,
+   "lo": 1,
+   "hi": 8,
+   "de": 1,
+   "use": [
+    "Make music"
+   ]
+  },
+  {
+   "n": "ElevenLabs Voice (TTS)",
+   "k": "Voice",
+   "id": "elevenlabs-tts",
+   "per": 12.0,
+   "unit": "1,000 letters",
+   "sp": [
+    [
+     "Makes",
+     "Voice from text"
+    ],
+    [
+     "Cost",
+     "12 CR / 1,000 letters"
+    ]
+   ],
+   "cost": "12 CR / 1,000 letters",
+   "tag": "",
+   "best": false,
+   "lo": 1,
+   "hi": 8,
+   "de": 1,
+   "use": [
+    "Voiceover"
+   ]
+  },
+  {
+   "n": "Suno Voice Split",
+   "k": "Music",
+   "id": "ai-music-api/separate-vocals",
+   "per": 0.0,
+   "unit": "run",
+   "sp": [
+    [
+     "Makes",
+     "The voice and the music of a song"
+    ],
+    [
+     "Cost",
+     "Shown after the run"
+    ]
+   ],
+   "cost": "Shown after the run",
+   "tag": "",
+   "best": false,
+   "lo": 1,
+   "hi": 1,
+   "de": 1,
+   "use": [
+    "Split the sound"
+   ]
+  }
+ ]
+}

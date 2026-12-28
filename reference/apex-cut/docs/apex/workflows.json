@@ -1,0 +1,707 @@
+[
+ {
+  "name": "Anime music video",
+  "group": "Anime",
+  "shape": "9:16",
+  "length": "30-60 s",
+  "tracks": [
+   "Video",
+   "Effects",
+   "Music",
+   "Text"
+  ],
+  "opens": "Effects",
+  "steps": [
+   {
+    "name": "Add the song",
+    "tool": "Music"
+   },
+   {
+    "name": "Mark beats",
+    "tool": "Beat lane"
+   },
+   {
+    "name": "Pick the best shots",
+    "tool": "Media"
+   },
+   {
+    "name": "Cut to beats",
+    "tool": "Timeline"
+   },
+   {
+    "name": "Ramp into hits",
+    "tool": "Speed curve"
+   },
+   {
+    "name": "Flash, shake, glow",
+    "tool": "Effects"
+   },
+   {
+    "name": "Export",
+    "tool": "Reel, Shorts"
+   }
+  ],
+  "ai": [
+   {
+    "name": "Restyle a shot, 3 s",
+    "cost": "18 CR"
+   },
+   {
+    "name": "Fill a gap, 3 s",
+    "cost": "from 26 CR"
+   }
+  ]
+ },
+ {
+  "name": "Velocity edit",
+  "group": "Anime",
+  "shape": "9:16",
+  "length": "15-30 s",
+  "tracks": [
+   "Video",
+   "Effects",
+   "Music"
+  ],
+  "opens": "Speed curve",
+  "steps": [
+   {
+    "name": "Add clips and song",
+    "tool": "Media"
+   },
+   {
+    "name": "Mark beats",
+    "tool": "Beat lane"
+   },
+   {
+    "name": "Slow on each hit",
+    "tool": "Speed curve"
+   },
+   {
+    "name": "Smooth the slow parts",
+    "tool": "Frame blend"
+   },
+   {
+    "name": "Match the look",
+    "tool": "Color"
+   },
+   {
+    "name": "Export",
+    "tool": "60 fps"
+   }
+  ],
+  "ai": [
+   {
+    "name": "Sharp and smooth, 5 s",
+    "cost": "from 40 CR"
+   }
+  ]
+ },
+ {
+  "name": "Fight scene",
+  "group": "Anime",
+  "shape": "16:9",
+  "length": "20-40 s",
+  "tracks": [
+   "Video",
+   "Effects",
+   "SFX",
+   "Music"
+  ],
+  "opens": "Effects",
+  "steps": [
+   {
+    "name": "Order the hits",
+    "tool": "Timeline"
+   },
+   {
+    "name": "Cut on impact",
+    "tool": "Timeline"
+   },
+   {
+    "name": "Freeze and shake",
+    "tool": "Effects"
+   },
+   {
+    "name": "Add hit sounds",
+    "tool": "SFX"
+   },
+   {
+    "name": "Add speed lines",
+    "tool": "Effects"
+   },
+   {
+    "name": "Export",
+    "tool": "16:9, 9:16"
+   }
+  ],
+  "ai": [
+   {
+    "name": "Put me in it, 6 s",
+    "cost": "36 CR"
+   },
+   {
+    "name": "New camera, 5 s",
+    "cost": "30 CR"
+   }
+  ]
+ },
+ {
+  "name": "Character edit",
+  "group": "Anime",
+  "shape": "4:5",
+  "length": "15-30 s",
+  "tracks": [
+   "Video",
+   "Effects",
+   "Text",
+   "Music"
+  ],
+  "opens": "Masks",
+  "steps": [
+   {
+    "name": "Pick one character",
+    "tool": "Media"
+   },
+   {
+    "name": "Cut out the character",
+    "tool": "Mask"
+   },
+   {
+    "name": "Change the backdrop",
+    "tool": "Layers"
+   },
+   {
+    "name": "Add name text",
+    "tool": "Text"
+   },
+   {
+    "name": "Cut to the drop",
+    "tool": "Beat lane"
+   },
+   {
+    "name": "Export",
+    "tool": "Post, Reel"
+   }
+  ],
+  "ai": [
+   {
+    "name": "Clean cut-out",
+    "cost": "1 CR / image"
+   },
+   {
+    "name": "Same character, new scene",
+    "cost": "from 4 CR"
+   }
+  ]
+ },
+ {
+  "name": "Reel or Short",
+  "group": "Social",
+  "shape": "9:16",
+  "length": "7-30 s",
+  "tracks": [
+   "Video",
+   "Text",
+   "Music",
+   "SFX"
+  ],
+  "opens": "Text",
+  "steps": [
+   {
+    "name": "Put the hook first",
+    "tool": "Timeline"
+   },
+   {
+    "name": "Cut the slow parts",
+    "tool": "Timeline"
+   },
+   {
+    "name": "Add captions",
+    "tool": "Text"
+   },
+   {
+    "name": "Add a trend sound",
+    "tool": "Music"
+   },
+   {
+    "name": "Check safe area",
+    "tool": "Preview"
+   },
+   {
+    "name": "Export",
+    "tool": "Reel, Shorts"
+   }
+  ],
+  "ai": [
+   {
+    "name": "Cover picture",
+    "cost": "from 4 CR"
+   }
+  ]
+ },
+ {
+  "name": "Copy a style",
+  "group": "Social",
+  "shape": "9:16",
+  "length": "Same as link",
+  "tracks": [
+   "Video",
+   "Effects",
+   "Text",
+   "Music"
+  ],
+  "opens": "Templates",
+  "steps": [
+   {
+    "name": "Paste a link",
+    "tool": "Reference"
+   },
+   {
+    "name": "Read the cuts",
+    "tool": "Style"
+   },
+   {
+    "name": "Add my clips",
+    "tool": "Media"
+   },
+   {
+    "name": "Match the timing",
+    "tool": "Timeline"
+   },
+   {
+    "name": "Fix the slots",
+    "tool": "Timeline"
+   },
+   {
+    "name": "Export",
+    "tool": "Same shape"
+   }
+  ],
+  "ai": []
+ },
+ {
+  "name": "Photo to video",
+  "group": "Social",
+  "shape": "9:16",
+  "length": "10-20 s",
+  "tracks": [
+   "Video",
+   "Music"
+  ],
+  "opens": "AI",
+  "steps": [
+   {
+    "name": "Add photos",
+    "tool": "Media"
+   },
+   {
+    "name": "Move and zoom",
+    "tool": "Keyframes"
+   },
+   {
+    "name": "Cut to beats",
+    "tool": "Beat lane"
+   },
+   {
+    "name": "Add transitions",
+    "tool": "Effects"
+   },
+   {
+    "name": "Export",
+    "tool": "Reel, Shorts"
+   }
+  ],
+  "ai": [
+   {
+    "name": "Make a photo move, 5 s",
+    "cost": "30 CR"
+   }
+  ]
+ },
+ {
+  "name": "Vlog or travel",
+  "group": "Story",
+  "shape": "16:9",
+  "length": "3-10 min",
+  "tracks": [
+   "Video",
+   "Text",
+   "Music",
+   "SFX"
+  ],
+  "opens": "Color",
+  "steps": [
+   {
+    "name": "Sort by day and place",
+    "tool": "Media"
+   },
+   {
+    "name": "Make a rough cut",
+    "tool": "Timeline"
+   },
+   {
+    "name": "Add B-roll",
+    "tool": "Timeline"
+   },
+   {
+    "name": "Match the look",
+    "tool": "Color"
+   },
+   {
+    "name": "Lower music under voice",
+    "tool": "Audio"
+   },
+   {
+    "name": "Add titles",
+    "tool": "Text"
+   },
+   {
+    "name": "Export",
+    "tool": "YouTube"
+   }
+  ],
+  "ai": [
+   {
+    "name": "Add sound, 5 s",
+    "cost": "30 CR"
+   }
+  ]
+ },
+ {
+  "name": "Talking video",
+  "group": "Talk",
+  "shape": "9:16",
+  "length": "30-90 s",
+  "tracks": [
+   "Video",
+   "Text",
+   "Music"
+  ],
+  "opens": "Text",
+  "steps": [
+   {
+    "name": "Clean the voice",
+    "tool": "Audio"
+   },
+   {
+    "name": "Remove silence",
+    "tool": "Agent"
+   },
+   {
+    "name": "Cut \"um\" and \"uh\"",
+    "tool": "Text edit"
+   },
+   {
+    "name": "Zoom on key words",
+    "tool": "Keyframes"
+   },
+   {
+    "name": "Add captions",
+    "tool": "Text"
+   },
+   {
+    "name": "Export",
+    "tool": "All shapes"
+   }
+  ],
+  "ai": [
+   {
+    "name": "Dub, 1,000 letters",
+    "cost": "12 CR"
+   }
+  ]
+ },
+ {
+  "name": "Podcast clips",
+  "group": "Talk",
+  "shape": "9:16",
+  "length": "3 x 60 s",
+  "tracks": [
+   "Video",
+   "Text",
+   "Music"
+  ],
+  "opens": "Text",
+  "steps": [
+   {
+    "name": "Add the full show",
+    "tool": "Media"
+   },
+   {
+    "name": "Find the best parts",
+    "tool": "Agent"
+   },
+   {
+    "name": "Switch speakers",
+    "tool": "Multicam"
+   },
+   {
+    "name": "Add captions",
+    "tool": "Text"
+   },
+   {
+    "name": "Add a wave line",
+    "tool": "Audio"
+   },
+   {
+    "name": "Export 3 clips",
+    "tool": "Reel, Shorts"
+   }
+  ],
+  "ai": []
+ },
+ {
+  "name": "Tutorial",
+  "group": "Screen",
+  "shape": "16:9",
+  "length": "2-10 min",
+  "tracks": [
+   "Video",
+   "Text",
+   "Music",
+   "SFX"
+  ],
+  "opens": "Record",
+  "steps": [
+   {
+    "name": "Record the screen",
+    "tool": "Record"
+   },
+   {
+    "name": "Zoom on clicks",
+    "tool": "Agent"
+   },
+   {
+    "name": "Remove silence",
+    "tool": "Agent"
+   },
+   {
+    "name": "Show keys and arrows",
+    "tool": "Text"
+   },
+   {
+    "name": "Add chapters",
+    "tool": "Markers"
+   },
+   {
+    "name": "Export",
+    "tool": "YouTube"
+   }
+  ],
+  "ai": [
+   {
+    "name": "Voiceover, 1,000 letters",
+    "cost": "12 CR"
+   }
+  ]
+ },
+ {
+  "name": "Game highlights",
+  "group": "Screen",
+  "shape": "16:9",
+  "length": "1-3 min",
+  "tracks": [
+   "Video",
+   "Effects",
+   "SFX",
+   "Music"
+  ],
+  "opens": "Timeline",
+  "steps": [
+   {
+    "name": "Add the recording",
+    "tool": "Media"
+   },
+   {
+    "name": "Find loud moments",
+    "tool": "Agent"
+   },
+   {
+    "name": "Cut to highlights",
+    "tool": "Timeline"
+   },
+   {
+    "name": "Slow the best shot",
+    "tool": "Speed curve"
+   },
+   {
+    "name": "Add hit sounds",
+    "tool": "SFX"
+   },
+   {
+    "name": "Export",
+    "tool": "YouTube, Shorts"
+   }
+  ],
+  "ai": []
+ },
+ {
+  "name": "Product ad",
+  "group": "Business",
+  "shape": "4:5",
+  "length": "10-20 s",
+  "tracks": [
+   "Video",
+   "Text",
+   "Music",
+   "SFX"
+  ],
+  "opens": "Text",
+  "steps": [
+   {
+    "name": "Add product shots",
+    "tool": "Media"
+   },
+   {
+    "name": "Hook in 2 seconds",
+    "tool": "Timeline"
+   },
+   {
+    "name": "Show 3 benefits",
+    "tool": "Text"
+   },
+   {
+    "name": "Add logo and price",
+    "tool": "Brand kit"
+   },
+   {
+    "name": "Add music",
+    "tool": "Music"
+   },
+   {
+    "name": "Export",
+    "tool": "4:5, 9:16, 16:9"
+   }
+  ],
+  "ai": [
+   {
+    "name": "Product shot moves, 5 s",
+    "cost": "30 CR"
+   },
+   {
+    "name": "New background",
+    "cost": "from 4 CR"
+   }
+  ]
+ },
+ {
+  "name": "Before and after",
+  "group": "Business",
+  "shape": "1:1",
+  "length": "8-15 s",
+  "tracks": [
+   "Video",
+   "Text",
+   "Music"
+  ],
+  "opens": "Effects",
+  "steps": [
+   {
+    "name": "Add 2 clips",
+    "tool": "Media"
+   },
+   {
+    "name": "Line them up",
+    "tool": "Layers"
+   },
+   {
+    "name": "Add the wipe",
+    "tool": "Transitions"
+   },
+   {
+    "name": "Add labels",
+    "tool": "Text"
+   },
+   {
+    "name": "Export",
+    "tool": "1:1, 9:16"
+   }
+  ],
+  "ai": []
+ },
+ {
+  "name": "Event recap",
+  "group": "Story",
+  "shape": "16:9",
+  "length": "1-3 min",
+  "tracks": [
+   "Video",
+   "Text",
+   "Music"
+  ],
+  "opens": "Music",
+  "steps": [
+   {
+    "name": "Sort best moments",
+    "tool": "Media"
+   },
+   {
+    "name": "Pick the song",
+    "tool": "Music"
+   },
+   {
+    "name": "Cut to beats",
+    "tool": "Beat lane"
+   },
+   {
+    "name": "Slow the big moments",
+    "tool": "Speed curve"
+   },
+   {
+    "name": "Match the look",
+    "tool": "Color"
+   },
+   {
+    "name": "Export",
+    "tool": "16:9, 9:16"
+   }
+  ],
+  "ai": []
+ },
+ {
+  "name": "Trailer",
+  "group": "Story",
+  "shape": "21:9",
+  "length": "60-90 s",
+  "tracks": [
+   "Video",
+   "Effects",
+   "Text",
+   "Music",
+   "SFX"
+  ],
+  "opens": "Audio",
+  "steps": [
+   {
+    "name": "Pick key lines",
+    "tool": "Media"
+   },
+   {
+    "name": "Build 3 acts",
+    "tool": "Markers"
+   },
+   {
+    "name": "Add risers and hits",
+    "tool": "SFX"
+   },
+   {
+    "name": "Cut faster to the end",
+    "tool": "Timeline"
+   },
+   {
+    "name": "Add title cards",
+    "tool": "Text"
+   },
+   {
+    "name": "Export",
+    "tool": "16:9"
+   }
+  ],
+  "ai": [
+   {
+    "name": "Make music",
+    "cost": "12 CR"
+   }
+  ]
+ }
+]

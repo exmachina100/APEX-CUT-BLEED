@@ -1,0 +1,202 @@
+[
+ {
+  "group": "Edit",
+  "label": "Beat cuts",
+  "prompt": "Cut on every drop, ramp into hits, flash on the chorus"
+ },
+ {
+  "group": "Edit",
+  "label": "Hook first",
+  "prompt": "Move the best 3 seconds to the start"
+ },
+ {
+  "group": "Edit",
+  "label": "Trim to 30 s",
+  "prompt": "Cut to 30 s. Keep the best parts"
+ },
+ {
+  "group": "Edit",
+  "label": "Remove silence",
+  "prompt": "Remove silence and dead air"
+ },
+ {
+  "group": "Edit",
+  "label": "Cut fillers",
+  "prompt": "Remove filler words and long pauses"
+ },
+ {
+  "group": "Edit",
+  "label": "Jump cuts",
+  "prompt": "Cut the pauses between sentences. Keep a natural pace"
+ },
+ {
+  "group": "Edit",
+  "label": "Best takes",
+  "prompt": "Find repeated takes. Keep the best one"
+ },
+ {
+  "group": "Edit",
+  "label": "Rough cut",
+  "prompt": "Make a rough cut from all clips in story order"
+ },
+ {
+  "group": "Edit",
+  "label": "B-roll fill",
+  "prompt": "Put B-roll over the talk where words match"
+ },
+ {
+  "group": "Edit",
+  "label": "Loop end",
+  "prompt": "Make the end loop into the start"
+ },
+ {
+  "group": "Anime",
+  "label": "AMV sync",
+  "prompt": "Cut fights to the beat. Speed ramp on hits"
+ },
+ {
+  "group": "Anime",
+  "label": "Velocity",
+  "prompt": "Make a velocity edit: fast in, slow at the hit, fast out"
+ },
+ {
+  "group": "Anime",
+  "label": "Impact frames",
+  "prompt": "Add flash and shake on each hit"
+ },
+ {
+  "group": "Anime",
+  "label": "Freeze + text",
+  "prompt": "Freeze on the hero shot. Add the name in big text"
+ },
+ {
+  "group": "Anime",
+  "label": "Speed lines",
+  "prompt": "Add speed lines on fast shots"
+ },
+ {
+  "group": "Anime",
+  "label": "Remove subs",
+  "prompt": "Find burned-in subtitles. Blur or crop them"
+ },
+ {
+  "group": "Motion",
+  "label": "Zoom punch-ins",
+  "prompt": "Zoom in on each key word"
+ },
+ {
+  "group": "Motion",
+  "label": "Whip transitions",
+  "prompt": "Add whip transitions on cuts"
+ },
+ {
+  "group": "Motion",
+  "label": "Smooth slow-mo",
+  "prompt": "Slow the best moment to 25 % with optical flow"
+ },
+ {
+  "group": "Motion",
+  "label": "Stabilize",
+  "prompt": "Stabilize shaky clips"
+ },
+ {
+  "group": "Motion",
+  "label": "Track text",
+  "prompt": "Pin text to the moving subject"
+ },
+ {
+  "group": "Audio",
+  "label": "Duck music",
+  "prompt": "Lower music when people speak"
+ },
+ {
+  "group": "Audio",
+  "label": "Clean voice",
+  "prompt": "Remove noise and echo from the voice"
+ },
+ {
+  "group": "Audio",
+  "label": "Add SFX",
+  "prompt": "Add whoosh on transitions and hits on impacts"
+ },
+ {
+  "group": "Audio",
+  "label": "Fit music",
+  "prompt": "Remix the music to the edit length"
+ },
+ {
+  "group": "Audio",
+  "label": "Level audio",
+  "prompt": "Make all clips the same loudness for social"
+ },
+ {
+  "group": "Text",
+  "label": "Captions",
+  "prompt": "Add captions. Highlight key words"
+ },
+ {
+  "group": "Text",
+  "label": "Title card",
+  "prompt": "Make an opening title in the project font"
+ },
+ {
+  "group": "Text",
+  "label": "Translate",
+  "prompt": "Translate captions. Keep the timing"
+ },
+ {
+  "group": "Text",
+  "label": "Lower thirds",
+  "prompt": "Add name tags when a new person speaks"
+ },
+ {
+  "group": "Look",
+  "label": "Color match",
+  "prompt": "Match color on all clips"
+ },
+ {
+  "group": "Look",
+  "label": "Anime grade",
+  "prompt": "Make colors bright and clean, with soft highlights"
+ },
+ {
+  "group": "Look",
+  "label": "Cinematic",
+  "prompt": "Add a film look with letterbox and grain"
+ },
+ {
+  "group": "Look",
+  "label": "Remove BG",
+  "prompt": "Cut out the person. Put a new background"
+ },
+ {
+  "group": "Social",
+  "label": "Reframe 9:16",
+  "prompt": "Reframe to 9:16. Keep the face in frame"
+ },
+ {
+  "group": "Social",
+  "label": "All formats",
+  "prompt": "Export 9:16, 1:1 and 16:9 versions"
+ },
+ {
+  "group": "Social",
+  "label": "Cover image",
+  "prompt": "Make a cover from the best frame"
+ },
+ {
+  "group": "Social",
+  "label": "Safe zones",
+  "prompt": "Move text out of the app buttons area"
+ },
+ {
+  "group": "Social",
+  "label": "Split clips",
+  "prompt": "Make 3 short clips from the long video"
+ },
+ {
+  "group": "Social",
+  "label": "Match ref",
+  "prompt": "Copy the cuts and style of the reference video"
+ }
+]
