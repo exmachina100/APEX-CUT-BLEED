@@ -1,0 +1,18 @@
+namespace apex_bleed
+test "native shell activates next frame" {
+    let s = initial_state()
+    let w = ui.Scene.open<Msg>(64, 1440.0, 900.0)
+    let sh = ui.FakeShell {}
+    let _ = w.step_with(s, mut sh, ui.OutlineText {}, draw)
+    let next = ui.key("root").child("studio").child("monitor").child("transport").child("next")
+    w.input_with(mut s, .Activate { id: next }, draw, on)
+    assert s.frame == 1
+}
+test "native shell changes theme" {
+    let s = initial_state()
+    let w = ui.Scene.open<Msg>(64, 1440.0, 900.0)
+    let sh = ui.FakeShell {}
+    let _ = w.step_with(s, mut sh, ui.OutlineText {}, draw)
+    w.input_with(mut s, .Activate { id: ui.key("root").child("header").child("theme") }, draw, on)
+    assert !s.dark
+}

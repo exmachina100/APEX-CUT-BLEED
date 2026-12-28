@@ -1,0 +1,97 @@
+namespace apex_bleed
+test "seed timeline is contiguous and lasts 30 seconds" {
+    let s = seed_timeline()
+    assert s.count == 4
+    assert duration(s) == 1800
+    assert clip_start(s, 2) == 900
+}
+test "split preserves time and media offset" {
+    let s = seed_timeline()
+    assert edit(mut s, .Split(200))
+    assert s.count == 5
+    assert s.clips[0].length == 200
+    assert s.clips[1].source_in == 200
+    assert s.clips[1].length == 250
+    assert duration(s) == 1800
+    assert s.selected == 1
+}
+test "split boundaries leave timeline unchanged" {
+    let s = seed_timeline()
+    assert !edit(mut s, .Split(0))
+    assert !edit(mut s, .Split(450))
+    assert s.count == 4
+    assert s.revision == 0
+}
+test "ripple delete closes gap" {
+    let s = seed_timeline()
+    assert edit(mut s, .Select(1))
+    assert edit(mut s, .Delete)
+    assert s.count == 3
+    assert duration(s) == 1350
+    assert s.clips[1].asset == 3
+    assert clip_start(s, 1) == 450
+}
+test "head trim preserves source out" {
+    let s = seed_timeline()
+    assert edit(mut s, .TrimHead(60))
+    assert s.clips[0].source_in == 60
+    assert s.clips[0].length == 390
+    assert duration(s) == 1740
+}
+test "tail trim refuses zero length" {
+    let s = seed_timeline()
+    assert !edit(mut s, .TrimTail(450))
+    assert s.clips[0].length == 450
+    assert edit(mut s, .TrimTail(30))
+    assert s.clips[0].length == 420
+}
+test "reorder preserves duration" {
+    let s = seed_timeline()
+    assert !edit(mut s, .MoveLeft)
+    assert edit(mut s, .MoveRight)
+    assert s.selected == 1
+    assert s.clips[0].asset == 2
+    assert s.clips[1].asset == 1
+    assert duration(s) == 1800
+}
+test "duplicate gets unique id" {
+    let s = seed_timeline()
+    assert edit(mut s, .Duplicate)
+    assert s.count == 5
+    assert s.clips[0].id != s.clips[1].id
+    assert s.clips[0].asset == s.clips[1].asset
+    assert duration(s) == 2250
+}
+test "history restores duration" {
+    let h = new_history()
+    assert transact(mut h, .Split(200))
+    assert h.current.count == 5
+    assert undo(mut h)
+    assert h.current.count == 4
+    assert redo(mut h)
+    assert h.current.count == 5
+    assert !redo(mut h)
+}
+test "invalid commands do not consume undo" {
+    let h = new_history()
+    assert !transact(mut h, .Split(0))
+    assert !undo(mut h)
+    assert transact(mut h, .Select(2))
+    assert !undo(mut h)
+}
+test "new edit clears redo" {
+    let h = new_history()
+    assert transact(mut h, .Delete)
+    assert undo(mut h)
+    assert transact(mut h, .TrimTail(30))
+    assert !redo(mut h)
+}
+test "capacity and final clip are protected" {
+    let s = seed_timeline()
+    for i in 0..12u64 { let _ = edit(mut s, .Duplicate) }
+    assert s.count == 12
+    assert !edit(mut s, .Duplicate)
+    for i in 0..12u64 { let _ = edit(mut s, .Delete) }
+    assert s.count == 1
+    assert !edit(mut s, .Delete)
+}

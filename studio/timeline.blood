@@ -1,0 +1,142 @@
+namespace apex_bleed
+
+// Fixed-capacity initial magnetic timeline model. No media IO.
+@derive(Copy) struct Clip {
+    id: u64 = 0
+    asset: u64 = 0
+    source_in: u64 = 0
+    length: u64 = 0
+}
+@derive(Copy) struct Timeline {
+    clips: [Clip; 12]
+    count: u64 = 4
+    selected: u64 = 0
+    next_id: u64 = 5
+    revision: u64 = 0
+}
+@derive(Copy, Eq) enum Edit {
+    Select(u64), Split(u64), Delete, TrimHead(u64), TrimTail(u64), MoveLeft, MoveRight, Duplicate
+}
+@derive(Copy) struct History {
+    current: Timeline
+    past: Timeline
+    future: Timeline
+    has_past: bool = false
+    has_future: bool = false
+}
+fn seed_timeline() -> Timeline {
+    Timeline { clips: [
+        Clip { id: 1, asset: 1, length: 450 }, Clip { id: 2, asset: 2, length: 450 },
+        Clip { id: 3, asset: 3, length: 450 }, Clip { id: 4, asset: 4, length: 450 },
+        Clip {}, Clip {}, Clip {}, Clip {}, Clip {}, Clip {}, Clip {}, Clip {}
+    ] }
+}
+fn new_history() -> History {
+    History { current: seed_timeline(), past: seed_timeline(), future: seed_timeline() }
+}
+fn duration(s: Timeline) -> u64 {
+    let total: u64 = 0
+    for i in 0..s.count { total += s.clips[i].length }
+    total
+}
+fn clip_start(s: Timeline, i: u64) -> u64 {
+    let total: u64 = 0
+    for j in 0..std.num.min(i, s.count) { total += s.clips[j].length }
+    total
+}
+fn insert_after(mut s: Timeline, i: u64, c: Clip) {
+    let j = s.count
+    while j > i + 1 {
+        s.clips[j] = s.clips[j - 1]
+        j -= 1
+    }
+    s.clips[i + 1] = c
+    s.count += 1
+    s.selected = i + 1
+}
+fn edit(mut s: Timeline, c: Edit) -> bool {
+    let i = s.selected
+    let clip = s.clips[i]
+    match c {
+        .Select(n) => {
+            if n >= s.count { return false }
+            s.selected = n
+            return true
+        }
+        .Split(frame) => {
+            let start = clip_start(s, i)
+            if s.count == 12 || frame <= start || frame >= start + clip.length { return false }
+            let offset = frame - start
+            s.clips[i].length = offset
+            let right = Clip { id: s.next_id, asset: clip.asset, source_in: clip.source_in + offset, length: clip.length - offset }
+            insert_after(mut s, i, right)
+            s.next_id += 1
+        }
+        .Delete => {
+            if s.count == 1 { return false }
+            let j = i
+            while j + 1 < s.count {
+                s.clips[j] = s.clips[j + 1]
+                j += 1
+            }
+            s.count -= 1
+            s.clips[s.count] = Clip {}
+            s.selected = std.num.min(i, s.count - 1)
+        }
+        .TrimHead(n) => {
+            if n == 0 || n >= clip.length { return false }
+            s.clips[i].source_in += n
+            s.clips[i].length -= n
+        }
+        .TrimTail(n) => {
+            if n == 0 || n >= clip.length { return false }
+            s.clips[i].length -= n
+        }
+        .MoveLeft => {
+            if i == 0 { return false }
+            s.clips[i] = s.clips[i - 1]
+            s.clips[i - 1] = clip
+            s.selected -= 1
+        }
+        .MoveRight => {
+            if i + 1 >= s.count { return false }
+            s.clips[i] = s.clips[i + 1]
+            s.clips[i + 1] = clip
+            s.selected += 1
+        }
+        .Duplicate => {
+            if s.count == 12 { return false }
+            let dup = Clip { id: s.next_id, asset: clip.asset, source_in: clip.source_in, length: clip.length }
+            insert_after(mut s, i, dup)
+            s.next_id += 1
+        }
+    }
+    s.revision += 1
+    true
+}
+fn transact(mut h: History, c: Edit) -> bool {
+    let before = h.current
+    if !edit(mut h.current, c) { return false }
+    if h.current.revision != before.revision {
+        h.past = before
+        h.has_past = true
+        h.has_future = false
+    }
+    true
+}
+fn undo(mut h: History) -> bool {
+    if !h.has_past { return false }
+    h.future = h.current
+    h.current = h.past
+    h.has_past = false
+    h.has_future = true
+    true
+}
+fn redo(mut h: History) -> bool {
+    if !h.has_future { return false }
+    h.past = h.current
+    h.current = h.future
+    h.has_past = true
+    h.has_future = false
+    true
+}

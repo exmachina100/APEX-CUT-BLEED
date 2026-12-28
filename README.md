@@ -1,7 +1,22 @@
 # APEX-CUT-BLEED
 
-Initial public-safe Blood toolchain validation scaffold. This is not the video editor implementation.
+Independent native Blood video editor port of Apex Cut. Blood 0.0.23, Windows first. Existing Apex Cut is untouched.
 
-Blood is pinned to 0.0.23. GitHub Actions checks the compiler and builds the smoke program on Windows x64 and Linux x64. The actual application source, design assets and product documents are intentionally absent until repository visibility is confirmed private.
+- [Port roadmap](docs/ROADMAP.md)
+- [Original product requirements](reference/apex-cut/docs/apex/PRD.md)
+- [Original development plan](reference/apex-cut/docs/apex/PLAN.md)
+- [Approved screen specification](reference/apex-cut/docs/apex/SCREENS.md)
+- [Original parity evidence](reference/apex-cut/docs/apex/PARITY-CHECK.md)
 
-See [build checks](../../actions/workflows/blood-ci.yml).
+The root is a compiler smoke program. native-probe is a verified headless UI probe. studio is the candidate editor: native layout and demo timeline commands, not a functional media player. Its build and tests must pass before a release. Bloodshot is not yet integrated.
+
+```sh
+cd studio
+blood pkg lock
+blood test
+blood check
+blood lint
+blood build apex_bleed.main -o target/apex-bleed
+```
+
+On Windows, use the documented Blood installer and native LLVM/MSVC prerequisites. Reference documents and assets are retained privately with upstream notices. No provider credentials are needed for this batch.

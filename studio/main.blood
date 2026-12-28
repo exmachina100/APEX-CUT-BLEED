@@ -1,0 +1,202 @@
+namespace apex_bleed
+
+@derive(Copy, Eq) enum Msg {
+    Page(u64), Library(u64), Inspector(u64), Theme, Select(u64), StepBack, StepNext, HomeFrame,
+    Agent, Command(Edit), Undo, Redo, Seek(u64), Reset
+}
+@derive(Copy) struct State {
+    page: u64 = 1
+    library: u64 = 0
+    inspector: u64 = 0
+    dark: bool = true
+    history: History
+    rejected: bool = false
+    frame: u64 = 0
+    agent: bool = false
+}
+const PAGES: [str; 6] = ["HOME", "EDIT", "RECORD", "AI MODELS", "WORKFLOWS", "SETTINGS"]
+const LIBS: [str; 8] = ["Media", "Audio", "Text", "Effects", "Transitions", "Filters", "Templates", "AI"]
+const INSPECTORS: [str; 5] = ["Adjust", "Speed", "Mask", "Audio", "Animate"]
+fn initial_state() -> State { State { history: new_history() } }
+fn last_frame(s: State) -> u64 { duration(s.history.current) - 1 }
+fn apply(mut s: State, c: Edit) {
+    s.rejected = !transact(mut s.history, c)
+    s.frame = std.num.min(s.frame, last_frame(s))
+}
+fn on(mut s: State, move msg: Msg, move cmds: ui.Cmds<Msg>) -> ui.Cmds<Msg> {
+    match msg {
+        .Page(i) => { if i < 6 { s.page = i } }
+        .Library(i) => { if i < 8 { s.library = i } }
+        .Inspector(i) => { if i < 5 { s.inspector = i } }
+        .Theme => s.dark = !s.dark
+        .Select(i) => {
+            apply(mut s, .Select(i))
+            if !s.rejected { s.frame = clip_start(s.history.current, i) }
+        }
+        .StepBack => { if s.frame > 0 { s.frame -= 1 } }
+        .StepNext => { if s.frame < last_frame(s) { s.frame += 1 } }
+        .HomeFrame => s.frame = 0
+        .Agent => s.agent = !s.agent
+        .Command(c) => apply(mut s, c)
+        .Undo => { s.rejected = !undo(mut s.history); s.frame = std.num.min(s.frame, last_frame(s)) }
+        .Redo => { s.rejected = !redo(mut s.history); s.frame = std.num.min(s.frame, last_frame(s)) }
+        .Seek(f) => s.frame = std.num.min(f, last_frame(s))
+        .Reset => { s.history = new_history(); s.frame = 0; s.rejected = false }
+    }
+    move cmds
+}
+
+fn draw(s: State, mut v: ui.View<Msg>) {
+    let orange = if s.dark { ui.Color.srgb(255u8,74u8,23u8,1.0) } else { ui.Color.srgb(224u8,60u8,12u8,1.0) }
+    let bg = if s.dark { ui.Color.srgb(12u8,12u8,14u8,1.0) } else { ui.Color.srgb(245u8,243u8,238u8,1.0) }
+    let surface = if s.dark { ui.Color.srgb(20u8,20u8,22u8,1.0) } else { ui.Color.srgb(255u8,255u8,255u8,1.0) }
+    let border = if s.dark { ui.Color.srgb(38u8,38u8,42u8,1.0) } else { ui.Color.srgb(217u8,213u8,204u8,1.0) }
+    let fg = if s.dark { ui.Color.srgb(236u8,232u8,225u8,1.0) } else { ui.Color.srgb(20u8,20u8,20u8,1.0) }
+    let muted = if s.dark { ui.Color.srgb(201u8,197u8,189u8,1.0) } else { ui.Color.srgb(61u8,59u8,55u8,1.0) }
+    let root = v.style(ui.Style { bg: .Some(bg), pad: ui.Insets.all(8.0) })
+    let panel = v.style(ui.Style { bg: .Some(surface), border_w: 1.0, border: .Some(border), radius: 3.0, pad: ui.Insets.all(10.0) })
+    let screen = v.style(ui.Style { bg: .Some(ui.Color.srgb(8u8,8u8,10u8,1.0)), border_w: 1.0, border: .Some(border) })
+    let label = v.style(ui.Style { color: .Some(muted), font: ui.Font.sized(11.0, ui.FACE_SEMIBOLD) })
+    let text = v.style(ui.Style { color: .Some(fg), font: ui.Font.sized(13.0, ui.FACE_SEMIBOLD) })
+    let brand = v.style(ui.Style { color: .Some(orange), font: ui.Font.sized(21.0, ui.FACE_SEMIBOLD) })
+    let active = v.style(ui.Style { border_w: 1.0, border: .Some(orange), radius: 2.0, pad: ui.Insets.all(7.0) })
+    let normal = v.style(ui.Style { border_w: 1.0, border: .Some(border), radius: 2.0, pad: ui.Insets.all(7.0) })
+    let clip = v.style(ui.Style { bg: .Some(ui.Color.srgb(36u8,55u8,74u8,1.0)), border_w: 1.0, border: .Some(ui.Color.srgb(93u8,137u8,185u8,1.0)), radius: 2.0, pad: ui.Insets.all(8.0) })
+    let selected = v.style(ui.Style { bg: .Some(ui.Color.srgb(36u8,55u8,74u8,1.0)), border_w: 2.0, border: .Some(orange), radius: 2.0, pad: ui.Insets.all(8.0) })
+    let audio = v.style(ui.Style { bg: .Some(ui.Color.srgb(26u8,62u8,57u8,1.0)), border_w: 1.0, border: .Some(ui.Color.srgb(59u8,143u8,121u8,1.0)), radius: 2.0, pad: ui.Insets.all(8.0) })
+    v.col("root", ui.Box { h: .Fill, gap: 7.0, style: root }) { mut v =>
+        v.row("header", ui.Box { align: .Center, gap: 7.0, style: panel }) { mut v =>
+            v.text("brand", "APEX / CUT", brand)
+            v.text("edition", "BLEED", label)
+            for i in 0..6u64 {
+                v.col_ix(i, ui.Box { w: .Hug, style: if s.page == i { active } else { normal } }) { mut v =>
+                    v.on_click(.Page(i))
+                    v.text("tab", PAGES[i], text)
+                }
+            }
+            v.space()
+            v.button("theme", if s.dark { "Light" } else { "Dark" }, .Theme)
+        }
+        if s.page == 1 {
+            v.row("studio", ui.Box { h: .Fill, gap: 7.0 }) { mut v =>
+                v.col("library", ui.Box { w: .Fixed(300.0), h: .Fill, gap: 6.0, style: panel }) { mut v =>
+                    v.text("head", "LIBRARY", label)
+                    for i in 0..8u64 {
+                        v.col_ix(i, ui.Box { style: if i == s.library { active } else { normal } }) { mut v =>
+                            v.on_click(.Library(i))
+                            v.text("tab", LIBS[i], text)
+                        }
+                    }
+                    v.space()
+                    v.text("notice", "Media import not connected", label)
+                }
+                v.col("monitor", ui.Box { w: .Fill, h: .Fill, gap: 7.0, style: panel }) { mut v =>
+                    v.row("monitor_head", ui.Box { align: .Center }) { mut v =>
+                        v.text("title", "PROGRAM", label)
+                        v.space()
+                        v.text("shape", "16:9 / FIT", text)
+                    }
+                    v.col("screen", ui.Box { w: .Fill, h: .Fill, align: .Center, style: screen }) { mut v =>
+                        v.space()
+                        v.text("empty", "NO MEDIA", brand)
+                        v.text("hint", "Playback not connected", label)
+                        v.space()
+                    }
+                    v.row("transport", ui.Box { align: .Center, gap: 8.0 }) { mut v =>
+                        v.text("time", "FRAME ${s.frame} / ${last_frame(s)}", text)
+                        v.space()
+                        v.button("start", "|<", .HomeFrame)
+                        v.button("prev", "<", .StepBack)
+                        v.button("next", ">", .StepNext)
+                        v.button("jump", "+1s", .Seek(s.frame + 60))
+                        v.space()
+                        v.text("fps", "60 FPS", label)
+                    }
+                }
+                v.col("inspector", ui.Box { w: .Fixed(322.0), h: .Fill, gap: 6.0, style: panel }) { mut v =>
+                    v.text("head", "INSPECTOR", label)
+                    for i in 0..5u64 {
+                        v.col_ix(i, ui.Box { style: if i == s.inspector { active } else { normal } }) { mut v =>
+                            v.on_click(.Inspector(i))
+                            v.text("tab", INSPECTORS[i], text)
+                        }
+                    }
+                    v.text("selection", "CLIP ${s.history.current.clips[s.history.current.selected].id}", text)
+                    v.text("source", "SOURCE ${s.history.current.clips[s.history.current.selected].source_in}", label)
+                    v.text("length", "LENGTH ${s.history.current.clips[s.history.current.selected].length} FRAMES", label)
+                    v.row("trim", ui.Box { gap: 4.0 }) { mut v =>
+                        v.button("head", "Trim in", .Command(.TrimHead(1)))
+                        v.button("tail", "Trim out", .Command(.TrimTail(1)))
+                    }
+                }
+            }
+            v.col("timeline", ui.Box { h: .Fixed(270.0), gap: 7.0, style: panel }) { mut v =>
+                v.row("timeline_bar", ui.Box { align: .Center, gap: 8.0 }) { mut v =>
+                    v.text("title", "TIMELINE", label)
+                    v.text("demo", "DEMO / ${duration(s.history.current)} FRAMES", text)
+                    v.button("split", "Split", .Command(.Split(s.frame)))
+                    v.button("delete", "Delete", .Command(.Delete))
+                    v.button("dup", "Duplicate", .Command(.Duplicate))
+                    v.button("left", "Move left", .Command(.MoveLeft))
+                    v.button("right", "Move right", .Command(.MoveRight))
+                    v.space()
+                    v.button("undo", "Undo", .Undo)
+                    v.button("redo", "Redo", .Redo)
+                }
+                v.row("video", ui.Box { gap: 5.0, align: .Center }) { mut v =>
+                    v.col("track", ui.Box { w: .Fixed(105.0) }) { mut v => v.text("v", "V1 VIDEO", label) }
+                    for i in 0..s.history.current.count {
+                        let c = s.history.current.clips[i]
+                        let width = 900.0 * c.length.to_f32() / duration(s.history.current).to_f32()
+                        v.col_ix(c.id, ui.Box { w: .Fixed(width), h: .Fixed(48.0), style: if s.history.current.selected == i { selected } else { clip } }) { mut v =>
+                            v.on_click(.Select(i))
+                            v.text("clip", "SHOT ${c.asset}", text)
+                            v.text("frames", "${c.length}f", label)
+                        }
+                    }
+                }
+                v.row("music", ui.Box { gap: 5.0, align: .Center }) { mut v =>
+                    v.col("track", ui.Box { w: .Fixed(105.0) }) { mut v => v.text("a", "A1 MUSIC", label) }
+                    v.col("bed", ui.Box { h: .Fixed(38.0), style: audio }) { mut v => v.text("sample", "DEMO MUSIC / NO AUDIO LOADED", text) }
+                }
+                v.space()
+                v.row("agent", ui.Box { align: .Center, gap: 8.0 }) { mut v =>
+                    v.button("open", if s.agent { "Close agent" } else { "AI Agent" }, .Agent)
+                    if s.agent { v.text("status", "Agent connection pending", label) }
+                    v.space()
+                    v.text("phase", if s.rejected { "EDIT NOT AVAILABLE" } else { "DEMO STATE ONLY" }, label)
+                }
+            }
+        } else {
+            v.col("page", ui.Box { h: .Fill, gap: 10.0, style: panel }) { mut v =>
+                v.text("page_title", PAGES[s.page], brand)
+                if s.page == 0 {
+                    v.text("quick", "QUICK START", label)
+                    v.row("quick_actions", ui.Box { gap: 8.0 }) { mut v =>
+                        v.button("edit", "Open demo edit", .Page(1))
+                        v.button("reset", "Reset demo", .Reset)
+                        v.button("record", "Recorder", .Page(2))
+                        v.button("flows", "Workflows", .Page(4))
+                    }
+                    v.text("projects", "Local project index not connected", label)
+                } else if s.page == 2 {
+                    v.text("modes", "SCREEN / WINDOW / AREA / CAMERA / VOICE / GAME / PHONE", text)
+                    v.text("record_notice", "Recording is not connected.", label)
+                } else if s.page == 3 {
+                    v.text("groups", "VIDEO / IMAGE / EDIT / MUSIC / VOICE", text)
+                    v.text("models_notice", "Secure key store pending. No paid runs.", label)
+                } else if s.page == 4 {
+                    v.text("flows", "ANIME / SOCIAL / STORY / TALK / SCREEN / BUSINESS", text)
+                    v.text("flows_notice", "Workflow canvas and execution pending.", label)
+                } else {
+                    v.button("theme_setting", if s.dark { "Light mode" } else { "Dark mode" }, .Theme)
+                    v.text("settings_notice", "Native key store and project settings pending.", label)
+                }
+                v.button("back", "Open editor", .Page(1))
+            }
+        }
+    }
+}
+pub fn main() -> u8 {
+    provide { ui.WindowHost } { ui.run("Apex Cut - BLEED", 1440.0, 900.0, initial_state(), draw, on) }
+}
