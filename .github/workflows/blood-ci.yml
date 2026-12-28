@@ -1,0 +1,84 @@
+name: Blood toolchain smoke
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install prerequisites
+        run: sudo apt-get update && sudo apt-get install -y clang-19 lld-19
+      - name: Install pinned and verified Blood compiler
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          archive=blood-0.0.23-linux-x86_64.tar.gz
+          curl --fail --location --proto '=https' --proto-redir '=https' --max-time 300 "https://github.com/anomalyco/blood/releases/download/v0.0.23/$archive" -o "$archive"
+          printf '%s  %s\n' 22bc7b4896607dfc0d69dab91db54416b94367b81646e77d12054f682866ec9a "$archive" > SHA256SUMS.txt
+          sha256sum -c SHA256SUMS.txt
+          curl --fail --location --proto '=https' --proto-redir '=https' --max-time 60 https://raw.githubusercontent.com/anomalyco/blood/v0.0.23/tools/install/install.sh -o blood-install.sh
+          sh blood-install.sh --version 0.0.23 --archive "$RUNNER_TEMP/$archive" --checksums "$RUNNER_TEMP/SHA256SUMS.txt"
+          echo "$HOME/.blood/bin" >> "$GITHUB_PATH"
+      - name: Validate and execute
+        shell: bash
+        env:
+          BLOOD_CC: /usr/bin/clang-19
+          BLOOD_TOOLCHAIN: local
+        run: |
+          set -euo pipefail
+          blood --version
+          blood test
+          blood check
+          blood lint
+          mkdir -p target
+          blood build bleed_smoke.main -o target/bleed-smoke
+          ./target/bleed-smoke
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bleed-linux-smoke
+          path: target/bleed-smoke
+          if-no-files-found: error
+  windows:
+    runs-on: windows-2025
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+      - name: Install pinned and verified Blood compiler
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $installer = Join-Path $env:RUNNER_TEMP 'blood-install.ps1'
+          $root = Join-Path $env:RUNNER_TEMP 'blood'
+          Invoke-WebRequest -Uri 'https://raw.githubusercontent.com/anomalyco/blood/v0.0.23/tools/install/install.ps1' -OutFile $installer
+          & $installer -Version '0.0.23' -Repo 'anomalyco/blood' -ExpectedSha256 '5db3eb5c56217271f373b0000e5e6f8943a2eb22bf043af9d9da8aa95a2869dc' -InstallRoot $root -NoPathUpdate
+          $exe = Join-Path $root 'bin/blood.exe'
+          if (-not (Test-Path $exe)) { throw 'Blood installation failed' }
+          (Join-Path $root 'bin') >> $env:GITHUB_PATH
+      - name: Validate and execute
+        shell: pwsh
+        env:
+          BLOOD_TOOLCHAIN: local
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          blood --version
+          blood test
+          blood check
+          blood lint
+          New-Item -ItemType Directory -Force target | Out-Null
+          blood build bleed_smoke.main -o target/bleed-smoke.exe
+          & ./target/bleed-smoke.exe
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bleed-windows-smoke
+          path: target/bleed-smoke.exe
+          if-no-files-found: error

@@ -1,0 +1,11 @@
+namespace bleed_smoke
+
+fn add(a: u64, b: u64) -> u64 { a + b }
+
+test "compiler smoke" {
+    assert add(2, 3) == 5
+}
+
+pub fn main() -> u8 {
+    if add(2, 3) == 5 { 0 } else { 1 }
+}
